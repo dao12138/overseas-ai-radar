@@ -797,9 +797,15 @@ def _enrich_via_http_api(items: List[Item], prompt_prefix: str, timeout: int = 3
                         },
                     ],
                 }
-                resp = client.post(endpoint, headers=headers, json=body)
-                if resp.status_code != 200:
-                    return {"status": f"fallback_{provider}_http_{resp.status_code}", "enriched": total_enriched}
+                resp = None
+                for attempt in range(3):
+                    resp = client.post(endpoint, headers=headers, json=body)
+                    if resp.status_code not in (429, 500, 502, 503, 504) or attempt == 2:
+                        break
+                    time.sleep(2.0 * (attempt + 1))
+                if resp is None or resp.status_code != 200:
+                    code = resp.status_code if resp is not None else "none"
+                    return {"status": f"fallback_{provider}_http_{code}", "enriched": total_enriched}
                 data = resp.json()
                 raw = str(((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
                 if not raw:
