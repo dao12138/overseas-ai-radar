@@ -737,20 +737,14 @@ def _apply_enriched_rows(items: List[Item], parsed: Any) -> int:
 
 
 def _enrich_via_http_api(items: List[Item], prompt_prefix: str, timeout: int = 35) -> Optional[Dict[str, Any]]:
-    """Use free OpenAI-compatible HTTP API (explicit LLM_API_KEY or GitHub Models GITHUB_TOKEN)."""
+    """Use free OpenAI-compatible HTTP API when LLM_API_KEY is configured."""
     load_local_env()
     api_key = os.environ.get("LLM_API_KEY", "").strip()
-    if api_key:
-        base_url = (os.environ.get("LLM_API_BASE_URL") or "https://models.github.ai/inference").strip().rstrip("/")
-        model = (os.environ.get("LLM_MODEL") or "openai/gpt-4o-mini").strip()
-        provider = "llm_api"
-    else:
-        api_key = os.environ.get("GITHUB_TOKEN", "").strip()
-        if not api_key:
-            return None
-        base_url = (os.environ.get("LLM_API_BASE_URL") or "https://models.github.ai/inference").strip().rstrip("/")
-        model = (os.environ.get("LLM_MODEL") or "openai/gpt-4o-mini").strip()
-        provider = "github_models"
+    if not api_key:
+        return None
+    base_url = (os.environ.get("LLM_API_BASE_URL") or "https://generativelanguage.googleapis.com/v1beta/openai").strip().rstrip("/")
+    model = (os.environ.get("LLM_MODEL") or "gemini-2.5-flash-lite").strip()
+    provider = "llm_api"
 
     endpoint = base_url if base_url.endswith("/chat/completions") else f"{base_url}/chat/completions"
     headers = {
