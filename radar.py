@@ -781,9 +781,18 @@ def _enrich_via_http_api(items: List[Item], prompt_prefix: str, timeout: int = 3
                 body = {
                     "model": model,
                     "temperature": 0.1,
+                    "response_format": {"type": "json_object"},
                     "messages": [
-                        {"role": "system", "content": "只返回合法 JSON 数组，不要输出任何 Markdown 代码块或额外解释。"},
-                        {"role": "user", "content": prompt_prefix + json.dumps(payload, ensure_ascii=False)},
+                        {
+                            "role": "system",
+                            "content": "只返回合法 JSON 对象，格式为 {\"items\": [...]}，不要输出 Markdown 代码块或任何额外解释。",
+                        },
+                        {
+                            "role": "user",
+                            "content": prompt_prefix
+                            + "注意：最外层请包裹为 {\"items\": [ ... ]}。\n\n"
+                            + json.dumps(payload, ensure_ascii=False),
+                        },
                     ],
                 }
                 resp = client.post(endpoint, headers=headers, json=body)
@@ -794,7 +803,15 @@ def _enrich_via_http_api(items: List[Item], prompt_prefix: str, timeout: int = 3
                 if not raw:
                     return {"status": f"fallback_{provider}_empty", "enriched": total_enriched}
                 raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S).strip()
-                parsed = json.loads(raw)
+                try:
+                    parsed = json.loads(raw)
+                except json.JSONDecodeError:
+                    m = re.search(r"(\{.*\}|\[.*\])", raw, flags=re.S)
+                    if not m:
+                        raise
+                    parsed = json.loads(m.group(1))
+                if isinstance(parsed, dict):
+                    parsed = parsed.get("items") or parsed.get("data") or parsed.get("results") or []
                 total_enriched += _apply_enriched_rows(chunk, parsed)
         return {"status": f"ok_{provider}", "enriched": total_enriched, "model": model}
     except Exception as exc:
