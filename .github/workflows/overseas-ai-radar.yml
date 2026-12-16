@@ -1,0 +1,96 @@
+name: Overseas AI Radar
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode (poll or deploy-test)"
+        required: false
+        default: "poll"
+        type: choice
+        options:
+          - poll
+          - deploy-test
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: overseas-ai-radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore persistent state from radar-state branch
+        run: |
+          if git ls-remote --exit-code --heads origin radar-state >/dev/null 2>&1; then
+            git fetch --depth=1 origin radar-state
+            git show origin/radar-state:radar_state.sqlite > radar_state.sqlite
+            echo "Restored radar_state.sqlite ($(stat -c%s radar_state.sqlite) bytes)"
+            sha256sum radar_state.sqlite > /tmp/db_before.sha256
+          else
+            echo "No radar-state branch yet; will initialize on save."
+            echo "none" > /tmp/db_before.sha256
+          fi
+
+      - name: Run overseas AI radar
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_BASE_URL: ${{ secrets.LLM_API_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: |
+          MODE="${{ inputs.mode || 'poll' }}"
+          if [ "$MODE" = "deploy-test" ]; then
+            python -u radar.py --deploy-test
+          else
+            python -u radar.py
+          fi
+
+      - name: Persist state to single-commit radar-state branch
+        if: always()
+        run: |
+          if [ ! -f radar_state.sqlite ]; then
+            echo "No radar_state.sqlite to persist."
+            exit 0
+          fi
+          sha256sum radar_state.sqlite > /tmp/db_after.sha256
+          if cmp -s /tmp/db_before.sha256 /tmp/db_after.sha256 && git ls-remote --exit-code --heads origin radar-state >/dev/null 2>&1; then
+            echo "SQLite unchanged; skipping state push."
+            exit 0
+          fi
+          mkdir -p /tmp/state_repo
+          cp radar_state.sqlite /tmp/state_repo/radar_state.sqlite
+          if [ -f logs/latest_run.json ]; then
+            cp logs/latest_run.json /tmp/state_repo/latest_run.json
+          fi
+          cd /tmp/state_repo
+          git init -b radar-state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add radar_state.sqlite
+          if [ -f latest_run.json ]; then git add latest_run.json; fi
+          git commit -m "chore(state): update radar_state.sqlite ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin radar-state:radar-state

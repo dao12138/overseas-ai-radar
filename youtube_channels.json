@@ -1,0 +1,242 @@
+[
+  {
+    "name": "The Diary of a CEO (Steven Bartlett)",
+    "handle": "@TheDiaryOfACEO",
+    "tier": "P0",
+    "channel_id": "UCGq-a57w-aPwyi3pW7XLiHw",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCGq-a57w-aPwyi3pW7XLiHw",
+    "verified": true
+  },
+  {
+    "name": "Dwarkesh Podcast",
+    "handle": "@DwarkeshPatel",
+    "tier": "P0",
+    "channel_id": "UCXl4i9dYBrFOabk0xGmbkRA",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXl4i9dYBrFOabk0xGmbkRA",
+    "verified": true
+  },
+  {
+    "name": "Moonshots (Peter Diamandis)",
+    "handle": "@PeterDiamandis",
+    "tier": "P0",
+    "channel_id": "UCvxm0qTrGN_1LMYgUaftWyQ",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvxm0qTrGN_1LMYgUaftWyQ",
+    "verified": true
+  },
+  {
+    "name": "BG2 Pod",
+    "handle": "@BG2Pod",
+    "tier": "P0",
+    "channel_id": "UC-yRDvpR99LUc5l7i7jLzew",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-yRDvpR99LUc5l7i7jLzew",
+    "verified": true
+  },
+  {
+    "name": "All-In Podcast",
+    "handle": "@allin",
+    "tier": "P0",
+    "channel_id": "UCESLZhusAkFfsNsApnjF_Cg",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCESLZhusAkFfsNsApnjF_Cg",
+    "verified": true
+  },
+  {
+    "name": "Joe Rogan Experience",
+    "handle": "@joerogan",
+    "tier": "P0",
+    "channel_id": "UCzQUP1qoWDoEbmsQxvdjxgQ",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzQUP1qoWDoEbmsQxvdjxgQ",
+    "verified": true
+  },
+  {
+    "name": "TBPN",
+    "handle": "@TBPNLive",
+    "tier": "P0",
+    "channel_id": "UC-DRzaGnL_vtBUpCFH5M0tg",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-DRzaGnL_vtBUpCFH5M0tg",
+    "verified": true
+  },
+  {
+    "name": "Greg Isenberg",
+    "handle": "@GregIsenberg",
+    "tier": "P1",
+    "channel_id": "UCPjNBjflYl0-HQtUvOx0Ibw",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPjNBjflYl0-HQtUvOx0Ibw",
+    "verified": true
+  },
+  {
+    "name": "Starter Story",
+    "handle": "@starterstory",
+    "tier": "P1",
+    "channel_id": "UChhw6DlKKTQ9mYSpTfXUYqA",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChhw6DlKKTQ9mYSpTfXUYqA",
+    "verified": true
+  },
+  {
+    "name": "Dan Koe",
+    "handle": "@DanKoeTalks",
+    "tier": "P1",
+    "channel_id": "UCWXYDYv5STLk-zoxMP2I1Lw",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWXYDYv5STLk-zoxMP2I1Lw",
+    "verified": true
+  },
+  {
+    "name": "Chris Williamson (Modern Wisdom)",
+    "handle": "@ChrisWillx",
+    "tier": "P1",
+    "channel_id": "UCIaH-gZIVC432YRjNVvnyCA",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIaH-gZIVC432YRjNVvnyCA",
+    "verified": true
+  },
+  {
+    "name": "No Priors",
+    "handle": "@NoPriorsPodcast",
+    "tier": "P1",
+    "channel_id": "UCSI7h9hydQ40K5MJHnCrQvw",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSI7h9hydQ40K5MJHnCrQvw",
+    "verified": true
+  },
+  {
+    "name": "Lenny's Podcast",
+    "handle": "@LennysPodcast",
+    "tier": "P1",
+    "channel_id": "UC6t1O76G0jYXOAoYCm153dA",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6t1O76G0jYXOAoYCm153dA",
+    "verified": true
+  },
+  {
+    "name": "WEF (达沃斯)",
+    "handle": "@wef",
+    "tier": "P1",
+    "channel_id": "UCw-kH-Od73XDAt7qtH9uBYA",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCw-kH-Od73XDAt7qtH9uBYA",
+    "verified": true
+  },
+  {
+    "name": "Cambridge Union",
+    "handle": "@CambridgeUnion",
+    "tier": "P1",
+    "channel_id": "UCCYoxWaDf4WFTJIYNzor0gQ",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCYoxWaDf4WFTJIYNzor0gQ",
+    "verified": true
+  },
+  {
+    "name": "Andrej Karpathy",
+    "handle": "@AndrejKarpathy",
+    "tier": "P0",
+    "channel_id": "UCXUPKJO5MZQN11PqgIvyuvQ",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ",
+    "verified": true
+  },
+  {
+    "name": "Fireship",
+    "handle": "@Fireship",
+    "tier": "P2",
+    "channel_id": "UCsBjURrPoezykLs9EqgamOA",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA",
+    "verified": true
+  },
+  {
+    "name": "Two Minute Papers",
+    "handle": "@TwoMinutePapers",
+    "tier": "P2",
+    "channel_id": "UCbfYPyITQ-7l4upoX8nvctg",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg",
+    "verified": true
+  },
+  {
+    "name": "Cleo Abram",
+    "handle": "@CleoAbram",
+    "tier": "P2",
+    "channel_id": "UC415bOPUcGSamy543abLmRA",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC415bOPUcGSamy543abLmRA",
+    "verified": true
+  },
+  {
+    "name": "AI Explained",
+    "handle": "@aiexplained-official",
+    "tier": "P2",
+    "channel_id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
+    "verified": true
+  },
+  {
+    "name": "Lex Fridman",
+    "handle": "@lexfridman",
+    "tier": "P1",
+    "channel_id": "UCSHZKyawb77ixDdsGog4iWA",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSHZKyawb77ixDdsGog4iWA",
+    "verified": true
+  },
+  {
+    "name": "Matt Wolfe",
+    "handle": "@mreflow",
+    "tier": "P2",
+    "channel_id": "UChpleBmo18P08aKCIgti38g",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g",
+    "verified": true
+  },
+  {
+    "name": "Matthew Berman",
+    "handle": "@matthew_berman",
+    "tier": "P2",
+    "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCawZsQWqfGSbCI5yjkdVkTA",
+    "verified": true
+  },
+  {
+    "name": "Wes Roth",
+    "handle": "@WesRoth",
+    "tier": "P0",
+    "channel_id": "UCqcbQf6yw5KzRoDDcZ_wBSw",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqcbQf6yw5KzRoDDcZ_wBSw",
+    "verified": true
+  },
+  {
+    "name": "The AI Grid",
+    "handle": "@TheAiGrid",
+    "tier": "P0",
+    "channel_id": "UCbY9xX3_jW5c2fjlZVBI4cg",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbY9xX3_jW5c2fjlZVBI4cg",
+    "verified": true
+  },
+  {
+    "name": "Nate B Jones",
+    "handle": "@NateBJones",
+    "tier": "P1",
+    "channel_id": "UC0C-17n9iuUQPylguM1d-lQ",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0C-17n9iuUQPylguM1d-lQ",
+    "verified": true
+  },
+  {
+    "name": "Alex Finn",
+    "handle": "@AlexFinnOfficial",
+    "tier": "P1",
+    "channel_id": "UCfQNB91qRP_5ILeu_S_bSkg",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCfQNB91qRP_5ILeu_S_bSkg",
+    "verified": true
+  },
+  {
+    "name": "David Ondrej",
+    "handle": "@DavidOndrej",
+    "tier": "P1",
+    "channel_id": "UCPGrgwfbkjTIgPoOh2q1BAg",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPGrgwfbkjTIgPoOh2q1BAg",
+    "verified": true
+  },
+  {
+    "name": "Tina Huang",
+    "handle": "@TinaHuang1",
+    "tier": "P1",
+    "channel_id": "UC2UXDak6o7rBm23k3Vv5dww",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2UXDak6o7rBm23k3Vv5dww",
+    "verified": true
+  },
+  {
+    "name": "The AI Daily Brief",
+    "handle": "@AIDailyBrief",
+    "tier": "P1",
+    "channel_id": "UCKelCK4ZaO6HeEI1KQjqzWA",
+    "rss_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKelCK4ZaO6HeEI1KQjqzWA",
+    "verified": true
+  }
+]

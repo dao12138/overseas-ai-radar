@@ -1,0 +1,75 @@
+{
+  "feishu": {
+    "mode": "webhook",
+    "identity": "bot",
+    "webhook_env": "FEISHU_WEBHOOK_URL",
+    "webhook_secret_env": "FEISHU_WEBHOOK_SECRET",
+    "max_items_per_message": 6,
+    "priority_max_items_per_message": 3,
+    "llm_enrich_enabled": true
+  },
+  "schedule": {
+    "interval_minutes": 15,
+    "timezone": "Asia/Shanghai (UTC+8)"
+  },
+  "rss_blogs": [
+    {
+      "id": "openai_news",
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "priority": true
+    },
+    {
+      "id": "deepmind_blog",
+      "name": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "priority": true
+    },
+    {
+      "id": "ethan_mollick",
+      "name": "Ethan Mollick (One Useful Thing)",
+      "url": "https://www.oneusefulthing.org/feed",
+      "priority": false
+    },
+    {
+      "id": "eric_topol",
+      "name": "Eric Topol (Ground Truths)",
+      "url": "https://erictopol.substack.com/feed",
+      "priority": false
+    },
+    {
+      "id": "rundown_ai",
+      "name": "The Rundown AI",
+      "url": "https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml",
+      "priority": false
+    }
+  ],
+  "html_sources": [
+    {
+      "id": "anthropic_news",
+      "name": "Anthropic News",
+      "url": "https://www.anthropic.com/news",
+      "priority": true
+    }
+  ],
+  "hacker_news": {
+    "enabled": true,
+    "min_points": 150,
+    "lookback_hours": 72,
+    "hits_per_page": 40
+  },
+  "x_twitter": {
+    "enabled": false,
+    "note": "预留 X/Twitter 接入位，待后续单独配置登录会话后启用，不阻塞当前运行。",
+    "handles": [
+      "@elonmusk", "@sama", "@OpenAI", "@AnthropicAI", "@demishassabis",
+      "@karpathy", "@rowancheung", "@minchoi", "@PJaccetturo", "@nickstpierre",
+      "@emollick", "@gregisenberg", "@levelsio", "@marc_louvion", "@thedankoe",
+      "@adcock_brett", "@EricTopol", "@tbpn", "@dwarkesh_sp", "@theallinpod"
+    ]
+  },
+  "reddit": {
+    "enabled": false,
+    "note": "当前免登录 403/429，暂不接入。"
+  }
+}

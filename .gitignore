@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+logs/
+radar_state.sqlite
+radar_state.sqlite-wal
+radar_state.sqlite-shm
+_state/

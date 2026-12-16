@@ -1,0 +1,441 @@
+{
+  "shows": {
+    "@TheDiaryOfACEO": {
+      "zh_name": "The Diary of a CEO（CEO日记）",
+      "host": "Steven Bartlett（英国企业家、全球顶流商业/科技访谈主持人）",
+      "kind": "长访谈/播客",
+      "subs": "2250万订阅",
+      "subs_raw": "22.5M subscribers"
+    },
+    "@DwarkeshPatel": {
+      "zh_name": "Dwarkesh Podcast",
+      "host": "Dwarkesh Patel（硅谷一线 AI 实验室掌门人最常做客的深度技术访谈主持）",
+      "kind": "长访谈/播客",
+      "subs": "149万订阅",
+      "subs_raw": "1.49M subscribers"
+    },
+    "@PeterDiamandis": {
+      "zh_name": "Moonshots with Peter Diamandis",
+      "host": "Peter Diamandis（XPRIZE 与奇点大学创始人，常驻嘉宾 Salim Ismail、Dave Blundin、Alexander Wissner-Gross）",
+      "kind": "长访谈/播客",
+      "subs": "55.2万订阅",
+      "subs_raw": "552K subscribers"
+    },
+    "@BG2Pod": {
+      "zh_name": "BG2 Pod",
+      "host": "Brad Gerstner（Altimeter 资本创始人）& Bill Gurley（Benchmark 前传奇合伙人）",
+      "kind": "长访谈/播客",
+      "subs": "10.6万订阅",
+      "subs_raw": "106K subscribers"
+    },
+    "@allin": {
+      "zh_name": "All-In Podcast",
+      "host": "Chamath Palihapitiya、Jason Calacanis、David Sacks、David Friedberg（硅谷四大亿万富翁投资人）",
+      "kind": "硅谷圆桌/长访谈",
+      "subs": "119万订阅",
+      "subs_raw": "1.19M"
+    },
+    "@joerogan": {
+      "zh_name": "The Joe Rogan Experience (JRE)",
+      "host": "Joe Rogan（全球播放量最高的播客主持人）",
+      "kind": "长访谈/播客",
+      "subs": "2120万订阅",
+      "subs_raw": "21.2M subscribers"
+    },
+    "@TBPNLive": {
+      "zh_name": "TBPN（硅谷工作日日更科技直播）",
+      "host": "John Coogan（Soylent 联创、前 Founders Fund）& Jordi Hays（连续创业者）",
+      "kind": "硅谷日更直播/访谈",
+      "subs": "14.9万订阅",
+      "subs_raw": "149K subscribers"
+    },
+    "@GregIsenberg": {
+      "zh_name": "Greg Isenberg",
+      "host": "Greg Isenberg（Late Checkout CEO，专注一人公司与 AI 垂直商业模式）",
+      "kind": "商业模式/访谈",
+      "subs": "75.4万订阅",
+      "subs_raw": "754K subscribers"
+    },
+    "@starterstory": {
+      "zh_name": "Starter Story",
+      "host": "Pat Walls（专注真实可核查的独立开发者与小微创业收入拆解）",
+      "kind": "真实商业案例",
+      "subs": "91.0万订阅",
+      "subs_raw": "910K subscribers"
+    },
+    "@DanKoeTalks": {
+      "zh_name": "Dan Koe",
+      "host": "Dan Koe（一人公司作者、1.7亿阅读 X 长文作者）",
+      "kind": "认知/一人公司"
+    },
+    "@ChrisWillx": {
+      "zh_name": "Modern Wisdom",
+      "host": "Chris Williamson（深度认知、心理学与科技思想家访谈主持）",
+      "kind": "长访谈/播客",
+      "subs": "454万订阅",
+      "subs_raw": "4.54M"
+    },
+    "@NoPriorsPodcast": {
+      "zh_name": "No Priors",
+      "host": "Sarah Guo（Conviction 创始人）& Elad Gil（硅谷顶级天使投资人）",
+      "kind": "AI创业者深度访谈",
+      "subs": "10.3万订阅",
+      "subs_raw": "103K subscribers"
+    },
+    "@LennysPodcast": {
+      "zh_name": "Lenny's Podcast",
+      "host": "Lenny Rachitsky（前 Airbnb 产品负责人，全球顶级产品与 AI 工作流播客主持）",
+      "kind": "产品与工作流访谈",
+      "subs": "66.0万订阅",
+      "subs_raw": "660K subscribers"
+    },
+    "@wef": {
+      "zh_name": "世界经济论坛（WEF 达沃斯）",
+      "host": "世界经济论坛官方频道",
+      "kind": "公开演讲/全球峰会",
+      "subs": "109万订阅",
+      "subs_raw": "1.09M subscribers"
+    },
+    "@CambridgeUnion": {
+      "zh_name": "剑桥辩论社（Cambridge Union）",
+      "host": "剑桥大学官方公开演讲舞台",
+      "kind": "公开演讲",
+      "subs_raw": "36 subscribers"
+    },
+    "@AndrejKarpathy": {
+      "zh_name": "Andrej Karpathy",
+      "host": "Andrej Karpathy（OpenAI 联创、前特斯拉 AI 总监）",
+      "kind": "一线技术科普",
+      "subs": "181万订阅",
+      "subs_raw": "1.81M subscribers"
+    },
+    "@Fireship": {
+      "zh_name": "Fireship",
+      "host": "Jeff Delaney（高密度科技与工程热点频道）",
+      "kind": "科技热点速评"
+    },
+    "@TwoMinutePapers": {
+      "zh_name": "Two Minute Papers",
+      "host": "Károly Zsolnai-Fehér（计算机图形与 AI 顶会论文可视化科普博士）",
+      "kind": "前沿科研突破",
+      "subs": "185万订阅",
+      "subs_raw": "1.85M subscribers"
+    },
+    "@CleoAbram": {
+      "zh_name": "Cleo Abram",
+      "host": "Cleo Abram（前 Vox 科技记者，纪录片级大众科技科普）",
+      "kind": "深度科普",
+      "subs": "929万订阅",
+      "subs_raw": "9.29M subscribers"
+    },
+    "@aiexplained-official": {
+      "zh_name": "AI Explained",
+      "host": "AI Explained（硬核大模型能力与基准评测频道）",
+      "kind": "模型深度评测",
+      "subs": "46.2万订阅",
+      "subs_raw": "462K"
+    },
+    "@lexfridman": {
+      "zh_name": "Lex Fridman Podcast",
+      "host": "Lex Fridman（MIT 研究科学家，超长深度科技与人物访谈主持）",
+      "kind": "长访谈/播客",
+      "subs": "508万订阅",
+      "subs_raw": "5.08M"
+    },
+    "@mreflow": {
+      "zh_name": "Matt Wolfe",
+      "host": "Matt Wolfe（FutureTools 创始人，AI 工具与周报实测）",
+      "kind": "AI工具实测",
+      "subs": "104万订阅",
+      "subs_raw": "1.04M subscribers"
+    },
+    "@matthew_berman": {
+      "zh_name": "Matthew Berman",
+      "host": "Matthew Berman（AI 新模型与开源生态高频实测）",
+      "kind": "AI模型实测",
+      "subs": "65.1万订阅",
+      "subs_raw": "651K subscribers"
+    },
+    "@WesRoth": {
+      "zh_name": "Wes Roth",
+      "host": "Wes Roth（高爆发海外 AI 热点与 AGI 突破拆解博主）",
+      "kind": "AI热点二传/实测"
+    },
+    "@TheAiGrid": {
+      "zh_name": "The AI Grid",
+      "host": "The AI Grid（高传播大众向 AI 重大突破与风险解读频道）",
+      "kind": "AI热点二传/科普"
+    },
+    "@NateBJones": {
+      "zh_name": "Nate B Jones",
+      "host": "Nate B Jones（AI 趋势预测、深度思考与职场策略创作者）",
+      "kind": "AI深度评论"
+    },
+    "@AlexFinnOfficial": {
+      "zh_name": "Alex Finn",
+      "host": "Alex Finn（AI 创业者，高频抢发新模型实测与一人公司商业打法）",
+      "kind": "AI实测/商业"
+    },
+    "@DavidOndrej": {
+      "zh_name": "David Ondrej",
+      "host": "David Ondrej（开源模型、AI 编程与 Agent 极客爆款创作者）",
+      "kind": "AI开源/编程实测"
+    },
+    "@TinaHuang1": {
+      "zh_name": "Tina Huang",
+      "host": "Tina Huang（前 Meta 数据科学家，大众向 AI 学习与职场路线图头部博主）",
+      "kind": "AI学习/职场"
+    },
+    "@AIDailyBrief": {
+      "zh_name": "The AI Daily Brief",
+      "host": "Nathaniel Whittemore（全球头部日更 AI 播客与新闻简报主持）",
+      "kind": "AI日更播客"
+    }
+  },
+  "people": [
+    {
+      "name": "Elon Musk（马斯克）",
+      "aliases": [
+        "elon musk",
+        "musk"
+      ],
+      "bio": "特斯拉、SpaceX、xAI CEO，全球科技与 AI 流量核心人物"
+    },
+    {
+      "name": "Jensen Huang（黄仁勋）",
+      "aliases": [
+        "jensen huang",
+        "jensen"
+      ],
+      "bio": "英伟达（NVIDIA）创始人兼 CEO，全球 AI 算力基础设施掌舵人"
+    },
+    {
+      "name": "Dario Amodei（达里奥·阿莫代伊）",
+      "aliases": [
+        "dario amodei",
+        "dario"
+      ],
+      "bio": "Anthropic（Claude）联创兼 CEO，前 OpenAI 研究副总裁，《时代》2026 年度人物"
+    },
+    {
+      "name": "Sam Altman（山姆·奥特曼）",
+      "aliases": [
+        "sam altman",
+        "altman"
+      ],
+      "bio": "OpenAI CEO，前 Y Combinator 总裁"
+    },
+    {
+      "name": "Demis Hassabis（戴密斯·哈萨比斯）",
+      "aliases": [
+        "demis hassabis",
+        "hassabis"
+      ],
+      "bio": "Google DeepMind 联创兼 CEO，AlphaGo/AlphaFold 缔造者，2024 诺贝尔化学奖得主"
+    },
+    {
+      "name": "Geoffrey Hinton（杰弗里·辛顿）",
+      "aliases": [
+        "geoffrey hinton",
+        "hinton"
+      ],
+      "bio": "“AI 教父”、神经网络奠基人，2024 诺贝尔物理学奖得主、图灵奖得主"
+    },
+    {
+      "name": "Yuval Noah Harari（尤瓦尔·赫拉利）",
+      "aliases": [
+        "yuval noah harari",
+        "harari"
+      ],
+      "bio": "以色列历史学家，《人类简史》《智人之上》作者，全球畅销超 5000 万册"
+    },
+    {
+      "name": "Naval Ravikant（纳瓦尔·拉维坎特）",
+      "aliases": [
+        "naval ravikant",
+        "naval"
+      ],
+      "bio": "AngelList 联创、硅谷著名天使投资人，《纳瓦尔宝典》原型"
+    },
+    {
+      "name": "Andrej Karpathy（安德烈·卡帕西）",
+      "aliases": [
+        "andrej karpathy",
+        "karpathy"
+      ],
+      "bio": "OpenAI 创始成员、前特斯拉 AI 总监，“Vibe Coding”概念提出者"
+    },
+    {
+      "name": "Vinod Khosla（维诺德·科斯拉）",
+      "aliases": [
+        "vinod khosla",
+        "khosla"
+      ],
+      "bio": "Sun Microsystems 联创、Khosla Ventures 创始人，OpenAI 早期关键投资人"
+    },
+    {
+      "name": "Chamath Palihapitiya（查马斯）",
+      "aliases": [
+        "chamath"
+      ],
+      "bio": "Social Capital 创始人、前 Facebook 增长副总裁、All-In 播客核心主持"
+    },
+    {
+      "name": "David Sacks（大卫·萨克斯）",
+      "aliases": [
+        "david sacks",
+        "sacks"
+      ],
+      "bio": "Craft Ventures 联创、PayPal 黑帮成员、白宫 AI 与加密事务关键人物"
+    },
+    {
+      "name": "Jason Calacanis",
+      "aliases": [
+        "jason calacanis"
+      ],
+      "bio": "Uber/Robinhood 早期天使投资人、All-In 播客主持"
+    },
+    {
+      "name": "David Friedberg",
+      "aliases": [
+        "friedberg"
+      ],
+      "bio": "The Production Board 创始人、前谷歌高管、All-In 播客主持"
+    },
+    {
+      "name": "Mark Zuckerberg（扎克伯格）",
+      "aliases": [
+        "zuckerberg"
+      ],
+      "bio": "Meta 创始人兼 CEO，开源大模型 Llama 路线主导者"
+    },
+    {
+      "name": "Satya Nadella（萨提亚·纳德拉）",
+      "aliases": [
+        "satya nadella",
+        "nadella"
+      ],
+      "bio": "微软 CEO，OpenAI 最大战略投资方掌舵人"
+    },
+    {
+      "name": "Sundar Pichai（桑达尔·皮查伊）",
+      "aliases": [
+        "sundar pichai",
+        "pichai"
+      ],
+      "bio": "Google 及 Alphabet CEO"
+    },
+    {
+      "name": "Ilya Sutskever（伊利亚·苏茨克维）",
+      "aliases": [
+        "ilya sutskever",
+        "sutskever"
+      ],
+      "bio": "OpenAI 联创及前首席科学家、Safe Superintelligence (SSI) 创始人"
+    },
+    {
+      "name": "Scott Wu（吴斯科特）",
+      "aliases": [
+        "scott wu"
+      ],
+      "bio": "Cognition 联创兼 CEO，全球首个 AI 软件工程师 Devin 缔造者"
+    },
+    {
+      "name": "Alexandr Wang",
+      "aliases": [
+        "alexandr wang"
+      ],
+      "bio": "Scale AI 创始人、Meta 超智能实验室（MSL）核心负责人"
+    },
+    {
+      "name": "Brett Adcock",
+      "aliases": [
+        "brett adcock",
+        "figure ai"
+      ],
+      "bio": "人形机器人独角兽 Figure AI 创始人兼 CEO"
+    },
+    {
+      "name": "Mo Gawdat",
+      "aliases": [
+        "mo gawdat"
+      ],
+      "bio": "前 Google X 首席商务官、《Scary Smart》作者，AI 职场冲击高频发声者"
+    },
+    {
+      "name": "Tristan Harris",
+      "aliases": [
+        "tristan harris"
+      ],
+      "bio": "人道技术中心（CHT）联创、前谷歌设计伦理学家，专注 AI 失控与社会风险"
+    },
+    {
+      "name": "Eric Schmidt（埃里克·施密特）",
+      "aliases": [
+        "eric schmidt"
+      ],
+      "bio": "前 Google CEO，美国国家 AI 安全委员会前主席"
+    },
+    {
+      "name": "Yann LeCun（杨立昆）",
+      "aliases": [
+        "yann lecun",
+        "lecun"
+      ],
+      "bio": "图灵奖得主、深度学习三巨头之一、世界模型路线代表人物"
+    },
+    {
+      "name": "Fei-Fei Li（李飞飞）",
+      "aliases": [
+        "fei-fei li"
+      ],
+      "bio": "斯坦福教授、ImageNet 缔造者、空间智能公司 World Labs 创始人"
+    },
+    {
+      "name": "Ethan Mollick",
+      "aliases": [
+        "ethan mollick",
+        "mollick"
+      ],
+      "bio": "宾大沃顿商学院教授，专注 AI 在职场与教育中的真实实证研究"
+    },
+    {
+      "name": "Eric Topol",
+      "aliases": [
+        "eric topol"
+      ],
+      "bio": "美国著名心脏病学家、Scripps 转化研究所创始人，AI 医疗权威观察者"
+    },
+    {
+      "name": "Pieter Levels",
+      "aliases": [
+        "pieter levels",
+        "levelsio"
+      ],
+      "bio": "全球著名独立开发者，单人打造 PhotoAI 等多款月入数十万美元 AI 产品"
+    },
+    {
+      "name": "Alex Finn",
+      "aliases": [
+        "alex finn"
+      ],
+      "bio": "AI 创业者与内容创作者，高频实测前沿模型与一人公司工作流"
+    },
+    {
+      "name": "Ege Erdil",
+      "aliases": [
+        "ege erdil"
+      ],
+      "bio": "权威 AI 预测研究机构 Epoch AI 研究员，专注 AI 经济学与奇点预测"
+    }
+  ],
+  "platforms": {
+    "openai_news": "OpenAI 官方博客（ChatGPT/GPT 系列一手发布渠道）",
+    "deepmind_blog": "Google DeepMind 官方博客（诺奖级前沿 AI 与科学突破一手源）",
+    "anthropic_news": "Anthropic 官方新闻页（Claude 一手发布与安全政策声明）",
+    "ethan_mollick": "Ethan Mollick Substack（沃顿商学院教授，AI 职场/教育实证研究通讯）",
+    "eric_topol": "Eric Topol Substack（美国权威心脏病学家，AI 医疗前沿通讯）",
+    "rundown_ai": "The Rundown AI（全球头部 AI 日报，超百万邮件订阅）",
+    "hacker_news": "Hacker News（Y Combinator 旗下全球顶级极客与硅谷一线开发者社区）"
+  }
+}
