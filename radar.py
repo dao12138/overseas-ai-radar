@@ -74,6 +74,8 @@ class Item:
     chapters: List[str] = field(default_factory=list)
     key_facts: List[str] = field(default_factory=list)
     duration_hint: str = ""
+    zh_category: str = ""
+    zh_anchor: str = ""
     zh_title: str = ""
     zh_time_origin: str = ""
     zh_guest: str = ""
@@ -716,11 +718,17 @@ def _apply_enriched_rows(items: List[Item], parsed: Any) -> int:
         row = by_id.get(it.content_key)
         if not row:
             continue
+        zcat = str(row.get("zh_category") or "").strip()
+        zanc = str(row.get("zh_anchor") or "").strip()
         zt = str(row.get("zh_title") or "").strip()
         zto = str(row.get("zh_time_origin") or "").strip()
         zg = str(row.get("zh_guest") or "").strip()
         zb = str(row.get("zh_brief") or "").strip()
         zc = row.get("zh_chapters")
+        if zcat:
+            it.zh_category = zcat
+        if zanc:
+            it.zh_anchor = zanc
         if zt:
             it.zh_title = zt
         if zto:
@@ -821,14 +829,18 @@ def enrich_items_zh(items: List[Item], timeout: int = 50) -> Dict[str, Any]:
         return {"status": "skipped_empty", "enriched": 0}
 
     prompt_prefix = (
-        "你是海外 AI 选题情报整理员，只提供客观事实帮用户快速判断，绝不替用户判断选题价值，也不要猜测内容类型。\n"
-        "请将下面 JSON 数组整理为中文结构化信息，只返回合法 JSON 数组（不要输出 Markdown 代码块或任何解释）。\n"
+        "你是海外 AI 选题情报整理员，只提供客观事实帮用户 2 秒内抓住传播中心，绝不替用户评分，也不要猜测内容类型。\n"
+        "请先判断每条信息的传播力主要来自哪一类（5 选 1：大佬暴论 / 巨头突破 / 赚钱案例 / 痛点报告 / 其他），\n"
+        "再以该类的“传播中心”作为核心锚点，输出合法 JSON 数组（不要输出 Markdown 代码块或任何解释）。\n"
         "每个元素格式：\n"
-        "{\"id\":\"原id\",\"zh_title\":\"准确简洁的中文标题\","
+        "{\"id\":\"原id\","
+        "\"zh_category\":\"大佬暴论|巨头突破|赚钱案例|痛点报告|其他\","
+        "\"zh_anchor\":\"放进首行【】里的核心锚点（大佬暴论填具体人名如马斯克/黄仁勋；巨头突破填公司或产品名如OpenAI/Anthropic；赚钱案例填身份+金额如独立开发者·首周133万美元；痛点报告填权威机构或受影响人群如哈佛论文/职场冲击；其他填最核心主体，尽量<=12字）\","
+        "\"zh_title\":\"紧跟在【zh_anchor】后的中文核心标题，直说最炸观点、突破点、赚钱打法或反直觉结论，不要重复zh_anchor里的名字\","
         "\"zh_time_origin\":\"仅当简介明确写出录制日期或原节目期号/原发日期时简写，否则留空字符串\","
-        "\"zh_guest\":\"若标题或简介明确提到未在known_people中的嘉宾/事件主体及其职务成就则简写，否则留空字符串\","
-        "\"zh_brief\":\"只写具体实验结果、数据、反常识结论或明确议题，禁止单纯复述标题！若输入简介为空或只有广告链接导致信息不足，必须直接写：简介信息不足，仅见标题，暂无具体论点细节。\","
-        "\"zh_chapters\":[\"若有chapters则将前5条翻译为简短中文时间戳章节，无则空数组\"]}\n"
+        "\"zh_guest\":\"若标题或简介明确提到未在known_people中的嘉宾/主体及其简短身份则简写，否则留空字符串\","
+        "\"zh_brief\":\"按分类抓最硬的1~2条事实（大佬暴论写核心原话/预言；巨头突破写以前做不到现在能做到什么+数据；赚钱案例写产品/变现与冷启动打法；痛点报告写具体数据/结论）。禁止单纯复述标题！若输入简介为空或只有广告链接导致信息不足，必须直接写：简介信息不足，仅见标题，暂无具体论点细节。\","
+        "\"zh_chapters\":[\"若有chapters则将前4条翻译为简短中文时间戳章节，无则空数组\"]}\n"
         "硬规则：严禁评分或预测爆款；严禁行业意义套话或夸张词；严禁根据标题脑补简介里没有的事实或人物履历。\n\n"
     )
 
@@ -977,52 +989,75 @@ def load_local_env() -> None:
 NUM_BADGES = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"]
 
 
+CAT_STYLE = {
+    "大佬暴论": ("🟠", "核心原话"),
+    "巨头突破": ("🟣", "突破亮点"),
+    "赚钱案例": ("🟢", "赚钱打法"),
+    "痛点报告": ("🔵", "核心结论"),
+    "其他": ("🔹", "关键事实"),
+}
+
+
 def build_item_card_markdown(idx: int, it: Item) -> str:
     badge = NUM_BADGES[idx - 1] if 1 <= idx <= len(NUM_BADGES) else f"{idx}."
     display_title = it.zh_title or it.title
-    lines: List[str] = [f"**{badge} 「{it.content_type}」{display_title}**"]
+    cat = it.zh_category or ("大佬暴论" if it.priority else "其他")
+    icon, fact_label = CAT_STYLE.get(cat, ("🔹", "关键事实"))
 
-    if it.zh_title and it.zh_title != it.title:
-        lines.append(f"*{it.title}*")
-
-    m_str = format_metrics(it.metrics)
-    data_line = f"📅 {it.published_at_bj}  ｜  📊 {m_str}" if m_str else f"📅 {it.published_at_bj}"
-    lines.append(data_line)
-
+    # 1. 首行直击传播中心：【核心锚点】+ 核心结论/爆点
     if it.outlier_note:
-        lines.append(f"**{it.outlier_note}**")
+        anchor_txt = f"🔥 {it.zh_anchor}" if it.zh_anchor else "🔥 异常爆量"
+        lines: List[str] = [f"**{badge} 【{anchor_txt}】{display_title}**"]
+        lines.append(f"• **异动数据**：{it.outlier_note.replace('🔥 ', '')}")
+    elif it.zh_anchor:
+        lines = [f"**{badge} {icon}【{it.zh_anchor}】{display_title}**"]
+    else:
+        lines = [f"**{badge} {icon}「{it.content_type}」{display_title}**"]
 
-    bg = it.channel_bg or it.source_name
-    if it.duration_hint:
-        bg += f" · {it.duration_hint}"
-    src_line = f"**频道/平台**：{bg}"
-    if it.host_info:
-        src_line += f"\n**主持人**：{it.host_info}"
-    lines.append(src_line)
-
-    people_all = list(it.people_cards)
-    if it.zh_guest:
-        people_all.append(it.zh_guest)
-    if people_all:
-        lines.append(f"**嘉宾/人物**：{'；'.join(people_all)}")
-
-    trace_parts = [p for p in [it.origin_trace, it.zh_time_origin or it.time_note] if p]
-    if trace_parts:
-        lines.append(f"**溯源/时间**：{'；'.join(trace_parts)}")
-
+    # 2. 最硬的 1~2 行核心事实/原话/打法
     if it.zh_brief:
         brief = it.zh_brief
     elif it.key_facts:
         brief = " / ".join(it.key_facts[:2])
     else:
         brief = "简介信息不足，暂无具体论点细节"
-    lines.append(f"**关键事实**：{brief}")
+    lines.append(f"• **{fact_label}**：{brief}")
+
+    # 3. 人物身份（仅在确有补充价值时出现）
+    people_all = list(it.people_cards)
+    if it.zh_guest:
+        people_all.append(it.zh_guest)
+    if people_all:
+        lines.append(f"• **人物背景**：{'；'.join(people_all)}")
+
+    # 4. 确定性内容类型 + 时长 + 溯源/首次披露
+    meta_bits = [it.content_type]
+    if it.duration_hint:
+        meta_bits.append(it.duration_hint)
+    if it.origin_trace:
+        meta_bits.append(it.origin_trace)
+    if it.zh_time_origin or it.time_note:
+        meta_bits.append(it.zh_time_origin or it.time_note)
+    lines.append(f"• **形式/溯源**：{' · '.join(meta_bits)}")
 
     ch_list = it.zh_chapters or it.chapters
     if ch_list:
-        lines.append("**章节目录**：\n" + "\n".join(f"• {c}" for c in ch_list[:5]))
+        lines.append("• **章节**：" + " / ".join(ch_list[:4]))
 
-    lines.append(f"🔗 [直达原链接]({it.url})")
+    # 5. 底部 2 行紧凑核验栏（频道/日期/数据/原链接 + 斜体英文原题）
+    bg = it.channel_bg or it.source_name
+    if it.host_info and it.host_info not in bg:
+        bg += f"（{it.host_info}）"
+    short_dt = it.published_at_bj[5:] if len(it.published_at_bj) >= 16 else it.published_at_bj
+    m_str = format_metrics(it.metrics)
+    bottom_parts = [bg, short_dt]
+    if m_str:
+        bottom_parts.append(f"📊 {m_str}")
+    bottom_parts.append(f"🔗 [直达原链接]({it.url})")
+    lines.append(" ｜ ".join(bottom_parts))
+
+    if it.zh_title and it.zh_title != it.title:
+        lines.append(f"*原题：{it.title}*")
     return "\n".join(lines)
 
 
