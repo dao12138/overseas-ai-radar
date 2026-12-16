@@ -37,7 +37,9 @@ HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-    )
+    ),
+    "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml;q=0.9, text/html;q=0.8, */*;q=0.7",
+    "Accept-Language": "en-US,en;q=0.9",
 }
 PRIORITY_PEOPLE_RE = re.compile(
     r"\b(elon musk|musk|jensen huang|sam altman|altman|dario amodei|amodei|"
@@ -473,7 +475,8 @@ def fetch_youtube_channel(ch: Dict[str, Any]) -> Tuple[Dict[str, Any], List[Item
     if not rss_url:
         return ({"source": ch["name"], "status": "error", "error": "missing rss_url", "fetched": 0}, [])
     try:
-        r = http_get_retry(rss_url, timeout=15.0, retries=2)
+        time.sleep(0.35)
+        r = http_get_retry(rss_url, timeout=15.0, retries=3)
         root = ET.fromstring(r.text)
         ns = {
             "a": "http://www.w3.org/2005/Atom",
@@ -738,15 +741,15 @@ def _enrich_via_http_api(items: List[Item], prompt_prefix: str, timeout: int = 3
     load_local_env()
     api_key = os.environ.get("LLM_API_KEY", "").strip()
     if api_key:
-        base_url = os.environ.get("LLM_API_BASE_URL", "https://models.github.ai/inference").strip().rstrip("/")
-        model = os.environ.get("LLM_MODEL", "openai/gpt-4o-mini").strip()
+        base_url = (os.environ.get("LLM_API_BASE_URL") or "https://models.github.ai/inference").strip().rstrip("/")
+        model = (os.environ.get("LLM_MODEL") or "openai/gpt-4o-mini").strip()
         provider = "llm_api"
     else:
         api_key = os.environ.get("GITHUB_TOKEN", "").strip()
         if not api_key:
             return None
-        base_url = os.environ.get("LLM_API_BASE_URL", "https://models.github.ai/inference").strip().rstrip("/")
-        model = os.environ.get("LLM_MODEL", "openai/gpt-4o-mini").strip()
+        base_url = (os.environ.get("LLM_API_BASE_URL") or "https://models.github.ai/inference").strip().rstrip("/")
+        model = (os.environ.get("LLM_MODEL") or "openai/gpt-4o-mini").strip()
         provider = "github_models"
 
     endpoint = base_url if base_url.endswith("/chat/completions") else f"{base_url}/chat/completions"
@@ -1136,11 +1139,11 @@ def collect_all(cfg: Dict[str, Any], known_keys: set[str]) -> Tuple[List[Dict[st
     source_details: List[Dict[str, Any]] = []
     all_items: List[Item] = []
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        yt_futs = [pool.submit(fetch_youtube_channel, ch) for ch in yt_channels]
-        rss_futs = [pool.submit(fetch_rss_blog, s) for s in cfg.get("rss_blogs", [])]
-        hn_fut = pool.submit(fetch_hacker_news, cfg.get("hacker_news", {}))
-        html_futs = [pool.submit(fetch_anthropic_news, s, known_keys) for s in cfg.get("html_sources", [])]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as yt_pool, concurrent.futures.ThreadPoolExecutor(max_workers=6) as other_pool:
+        yt_futs = [yt_pool.submit(fetch_youtube_channel, ch) for ch in yt_channels]
+        rss_futs = [other_pool.submit(fetch_rss_blog, s) for s in cfg.get("rss_blogs", [])]
+        hn_fut = other_pool.submit(fetch_hacker_news, cfg.get("hacker_news", {}))
+        html_futs = [other_pool.submit(fetch_anthropic_news, s, known_keys) for s in cfg.get("html_sources", [])]
 
         for fut in yt_futs + rss_futs + [hn_fut] + html_futs:
             detail, items = fut.result()
