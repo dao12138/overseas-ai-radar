@@ -743,7 +743,7 @@ def _enrich_via_http_api(items: List[Item], prompt_prefix: str, timeout: int = 3
     if not api_key:
         return None
     base_url = (os.environ.get("LLM_API_BASE_URL") or "https://generativelanguage.googleapis.com/v1beta/openai").strip().rstrip("/")
-    model = (os.environ.get("LLM_MODEL") or "gemini-2.5-flash-lite").strip()
+    model = (os.environ.get("LLM_MODEL") or "gemini-3.5-flash-lite").strip()
     provider = "llm_api"
 
     endpoint = base_url if base_url.endswith("/chat/completions") else f"{base_url}/chat/completions"
