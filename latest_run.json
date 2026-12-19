@@ -1,0 +1,59 @@
+{
+  "run_id": "poll_20261220_052754",
+  "mode": "poll",
+  "started_at_bj": "2026-12-20 05:27:54",
+  "finished_at_bj": "2026-12-20 05:28:05",
+  "sources_ok": 36,
+  "sources_failed": 1,
+  "fetched_total": 533,
+  "dedup_total": 528,
+  "new_total": 5,
+  "pushed_total": 5,
+  "outlier_pushed": 0,
+  "snapshots_recorded": 435,
+  "enrich": {
+    "status": "ok_llm_api",
+    "enriched": 5,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "feishu_receipts": [
+    {
+      "batch": "prio-1/1",
+      "count": 2,
+      "ok": true,
+      "uncertain": false,
+      "channel": "webhook",
+      "status_code": 200,
+      "raw": {
+        "StatusCode": 0,
+        "StatusMessage": "success",
+        "code": 0,
+        "data": {},
+        "msg": "success"
+      }
+    },
+    {
+      "batch": "reg-1/1",
+      "count": 3,
+      "ok": true,
+      "uncertain": false,
+      "channel": "webhook",
+      "status_code": 200,
+      "raw": {
+        "StatusCode": 0,
+        "StatusMessage": "success",
+        "code": 0,
+        "data": {},
+        "msg": "success"
+      }
+    }
+  ],
+  "failed_sources": [
+    {
+      "source": "Eric Topol (Ground Truths)",
+      "status": "error",
+      "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://erictopol.substack.com/feed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+      "fetched": 0
+    }
+  ]
+}
