@@ -1,0 +1,89 @@
+{
+  "run_id": "poll_20270103_032204",
+  "mode": "poll",
+  "started_at_bj": "2027-01-03 03:22:04",
+  "finished_at_bj": "2027-01-03 03:22:31",
+  "sources_ok": 36,
+  "sources_failed": 1,
+  "fetched_total": 533,
+  "dedup_total": 523,
+  "new_total": 10,
+  "pushed_total": 10,
+  "outlier_pushed": 1,
+  "snapshots_recorded": 435,
+  "enrich": {
+    "status": "ok_llm_api",
+    "enriched": 10,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "feishu_receipts": [
+    {
+      "batch": "prio-1/1",
+      "count": 1,
+      "ok": true,
+      "uncertain": false,
+      "channel": "webhook",
+      "status_code": 200,
+      "raw": {
+        "StatusCode": 0,
+        "StatusMessage": "success",
+        "code": 0,
+        "data": {},
+        "msg": "success"
+      }
+    },
+    {
+      "batch": "reg-1/2",
+      "count": 6,
+      "ok": true,
+      "uncertain": false,
+      "channel": "webhook",
+      "status_code": 200,
+      "raw": {
+        "StatusCode": 0,
+        "StatusMessage": "success",
+        "code": 0,
+        "data": {},
+        "msg": "success"
+      }
+    },
+    {
+      "batch": "reg-2/2",
+      "count": 3,
+      "ok": true,
+      "uncertain": false,
+      "channel": "webhook",
+      "status_code": 200,
+      "raw": {
+        "StatusCode": 0,
+        "StatusMessage": "success",
+        "code": 0,
+        "data": {},
+        "msg": "success"
+      }
+    },
+    {
+      "batch": "outlier-1/1",
+      "count": 1,
+      "ok": true,
+      "uncertain": false,
+      "channel": "webhook",
+      "status_code": 200,
+      "raw": {
+        "StatusCode": 0,
+        "StatusMessage": "success",
+        "code": 0,
+        "data": {},
+        "msg": "success"
+      }
+    }
+  ],
+  "failed_sources": [
+    {
+      "source": "Eric Topol (Ground Truths)",
+      "status": "error",
+      "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://erictopol.substack.com/feed'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+      "fetched": 0
+    }
+  ]
+}
